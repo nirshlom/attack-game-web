@@ -1,6 +1,6 @@
 # Attack — Campaign Preview
 
-[Play Attack in your desktop browser](https://nirshlom.github.io/attack-game-web/). Clear **The Nest** and **The Outpost** to unlock **Relay Yard** (10 enemies), then **Last Signal** (12 enemies). In the later missions, clear each area and walk onto the marked east gate. Reach the beacon in the final courtyard to complete the campaign. Mission unlocks are stored in the browser when local storage is available.
+[Play Attack in your desktop browser](https://nirshlom.github.io/attack-game-web/). Clear **The Nest** and **The Outpost** to unlock **Relay Yard** (13 enemies across groups of 4, 4, and 5), then **Last Signal** (5 enemies in each courtyard, 15 total). In the later missions, clear each area and walk onto the marked east gate. Reach the beacon in the final courtyard to complete the campaign. Mission unlocks are stored in the browser when local storage is available.
 
 This is the public, Git-versioned reviewer build: [github.com/nirshlom/attack-game-web](https://github.com/nirshlom/attack-game-web). Each published update should be generated from the Godot project, committed, and pushed with `scripts/sync_web_build.sh` in the parent workspace.
 
