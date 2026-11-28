@@ -12,6 +12,7 @@ Open the published site in a desktop browser. Controls:
 - `G`: throw a grenade
 - `R`: reload or restart after the stage ends
 - `Esc`: open Mission Select during play
+- `I` or the **Inventory** button: pause and choose the Pistol, Pulse Caster, or Prism Blaster. Click a card or press `1`, `2`, or `3` while the board is open to equip and resume.
 - Arrow keys and `Enter`: choose a menu action
 
 For review, try advancing from the mission-complete screen, replaying a mission, and reopening the game in the same browser to check the unlock.
