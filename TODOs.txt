@@ -1,0 +1,38 @@
+Attack Game | Playtest and review queue
+
+Use the ID when replying in ChatGPT. Each item keeps its ID and decision history.
+Open a new batch only after every item in the previous batch is declined or
+verified on the published build. See playtest-plan.md for the operating plan.
+
+AG-001 | Implemented locally; release pending | Enter the lower-right shelter in The Outpost
+Opened: 2026-12-01 | Origin: Nir's building-interiors request
+Evidence: In the public browser build, Jack walked along the south edge of The
+Outpost and up to the lower-right shelter's drawn door. He stopped outside;
+there was no entry prompt or interior transition. The Godot source also treats
+the whole shelter rectangle as solid. The current inventory offers three weapons.
+Player benefit: Give a player low on health a reason to detour before finishing
+the mission, and reward exploration with something they can use immediately.
+Proposed scope: One marked doorway, a contextual E prompt, one separate room,
+a medkit and one collectible new arcade weapon. Keep the three starting weapons.
+Allow the player to leave immediately or skip the building and finish normally.
+On exit, return Jack just outside the same door with the exterior encounter
+preserved. Rewards can be collected once per mission attempt.
+Effort: Medium. The main risk is resetting enemies or duplicating pickups when
+switching screens. Keep the exterior encounter suspended during the visit.
+Acceptance:
+  - Approach the door, enter, leave and re-enter using normal controls. A held
+    key causes one transition. Walking away from the prompt dismisses it.
+  - Take damage, collect the medkit and confirm HP rises up to the 100 HP cap.
+    Collect the new weapon, equip and fire it outside. Re-entry duplicates neither.
+  - Enemy state and objective progress survive the round trip. Complete the
+    mission with and without entering. Retry starts a fresh attempt with fresh loot.
+Decision: Approved by Nir on 2026-12-01.
+Implementation: The lower-right Outpost doorway opens the supply room. The
+medkit restores up to 40 HP; the Arc Driver unlocks inventory slot 4. The
+exterior pauses inside, including projectiles and enemy timers.
+Verification: Godot 4.7.2 headless regression passed against source and the
+exported Web pack. Covered held entry, exit, menu resume, healing, equip/fire,
+repeat visits, normal win transitions on both routes and reset on replay.
+Release pending: Commit/push to the publishing checkout and public browser
+acceptance are outstanding. The current session cannot write its Git index or
+reach GitHub from Git. Resume at publication; keep discovery on standby.
