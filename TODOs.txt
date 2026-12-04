@@ -4,7 +4,7 @@ Use the ID when replying in ChatGPT. Each item keeps its ID and decision history
 Open a new batch only after every item in the previous batch is declined or
 verified on the published build. See playtest-plan.md for the operating plan.
 
-AG-001 | Implemented locally; release pending | Enter the lower-right shelter in The Outpost
+AG-001 | Verified | Enter the lower-right shelter in The Outpost
 Opened: 2026-12-01 | Origin: Nir's building-interiors request
 Evidence: In the public browser build, Jack walked along the south edge of The
 Outpost and up to the lower-right shelter's drawn door. He stopped outside;
@@ -33,6 +33,5 @@ exterior pauses inside, including projectiles and enemy timers.
 Verification: Godot 4.7.2 headless regression passed against source and the
 exported Web pack. Covered held entry, exit, menu resume, healing, equip/fire,
 repeat visits, normal win transitions on both routes and reset on replay.
-Release pending: Commit/push to the publishing checkout and public browser
-acceptance are outstanding. The current session cannot write its Git index or
-reach GitHub from Git. Resume at publication; keep discovery on standby.
+Verified live on 2026-12-01, release e281303. Entered the lower-right shelter, collected and equipped the Arc Driver, returned and fired outside (4/4 to 3/4). The weapon case stayed empty on re-entry.
+https://nirshlom.github.io/attack-game-web/?release=e281303
