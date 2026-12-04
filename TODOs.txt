@@ -35,3 +35,30 @@ exported Web pack. Covered held entry, exit, menu resume, healing, equip/fire,
 repeat visits, normal win transitions on both routes and reset on replay.
 Verified live on 2026-12-01, release e281303. Entered the lower-right shelter, collected and equipped the Arc Driver, returned and fired outside (4/4 to 3/4). The weapon case stayed empty on re-entry.
 https://nirshlom.github.io/attack-game-web/?release=e281303
+
+AG-002 | Tested locally; ready for Nir's merge | Clear “Grenade out” after the throw
+Decision: Approved by Nir on 2026-12-04.
+Opened: 2026-12-04 | Origin: Public browser playtest of The Nest
+Player question: Does the HUD tell the player when a grenade is still in flight?
+Evidence: Started The Nest from Mission Select at 100 HP with the pistol and
+three grenades. Used keyboard and mouse at normal speed, with zero pauses.
+After throwing the first grenade near the south edge, Jack moved west and
+then north. “Grenade out” stayed on screen after the blast, even as the HUD
+showed two grenades left. Reloading the pistol cleared the message. A second
+throw on the north route showed the message again, still visible after three
+seconds of movement with one grenade left.
+Player benefit: A glance at the HUD tells the player whether a throw is active.
+Proposed scope: Clear the throw message when the last airborne grenade bursts.
+Effort: Small. An older grenade could clear a newer reload or throw message.
+Acceptance: Throw once and keep moving. The message clears at the burst
+without another input. Throw twice quickly and it stays through the second
+burst. Start a pistol reload during a throw and its indicator remains visible
+until the reload finishes. Each throw still spends exactly one grenade.
+Local verification (2026-12-04): In the rebuilt browser game, one G press in
+The Nest showed “Grenade out” and reduced the count from 3 to 2. The message
+cleared after the blast without further input or a pause.
+Godot checks passed on the source and matching Web pack for single and
+overlapping throws in all four missions, reloads in either order, empty supply,
+a mine warning, a fresh attempt and the existing shelter regression. A separate
+scripted run of the pack reached CAMPAIGN COMPLETE with seeded firing lanes.
+Web pack: campaign-d0365976c23bc4d8.pck. Published verification follows deployment.

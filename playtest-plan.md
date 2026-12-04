@@ -4,6 +4,10 @@ The goal is a game a new player can learn, read under pressure, and want to repl
 
 ## Twice-daily review cycle
 
+Keep the review moving while Nir handles Git merges. When a deployed change is verified, use that result to start the next playtest even if the local Git history is behind. If a step needs a decision or a merge, record what is waiting and continue any independent, approved work. Pause the whole workflow only when every available next step depends on the missing action.
+
+Play encounters at normal speed by default. Use a planning pause only for a specific reason, such as checking what happens when Inventory opens during a reload. Record where the pause was used and why.
+
 1. Read the current branch, remote status, [review queue](TODOs.txt), and Nir’s replies in the review chat. Assign each idea one permanent ID. When a run resumes or overlaps another, recheck the queue before editing or sending. Recover an existing entry by ID if delivery or Git sync was interrupted.
 2. Apply decisions individually. Record the date and decision. For a decline, retain the idea and the reason given, or write “declined without a reason.” A request to revise keeps the same ID open. A clear approval releases only the described scope for implementation.
 3. If the previous batch has open work, handle its decisions or continue its approved work. An unanswered proposal stays on standby indefinitely. Unchanged standby runs are silent. A blocked release keeps its place, with the specific failure and the next recovery action recorded once.

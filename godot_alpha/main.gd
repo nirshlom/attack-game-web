@@ -16,6 +16,7 @@ const MISSIONS := preload("res://campaign.gd").MISSIONS
 const PROGRESS_PATH := "user://campaign.cfg"
 const EXIT_PAD := Vector2(1170, 410)
 const PAD_RADIUS := 44.0
+const GRENADE_MESSAGE := "Grenade out"
 
 const STARTING_WEAPONS := 3
 const ROOM_FLOOR := Rect2(320, 230, 640, 390)
@@ -236,7 +237,8 @@ func _update_playing(delta: float) -> void:
 		if reload_timer <= 0.0:
 			reload_timer = 0.0
 			player_ammo = WEAPONS[equipped].capacity
-			message = ""
+			if message == "Reloading":
+				message = "" if grenades.is_empty() else GRENADE_MESSAGE
 
 	_try_move_player(_movement(delta))
 
@@ -310,7 +312,8 @@ func _throw_grenade() -> void:
 	var direction := Vector2.from_angle(aim_angle)
 	var distance := minf(270.0, player_pos.distance_to(get_viewport().get_mouse_position()))
 	grenades.append({"start": player_pos, "target": player_pos + direction * distance, "time": 0.0, "duration": 0.65})
-	message = "Grenade out"
+	if reload_timer <= 0.0:
+		message = GRENADE_MESSAGE
 
 
 func _update_player_bullets(delta: float) -> void:
@@ -410,8 +413,10 @@ func _update_grenades(delta: float) -> void:
 						enemy["alive"] = false
 			if target.distance_to(player_pos) < 54.0:
 				player_hp -= 18.0
-		while grenades.size() > 0 and grenades[0]["time"] == -99.0:
-			grenades.pop_front()
+	while not grenades.is_empty() and grenades[0]["time"] == -99.0:
+		grenades.pop_front()
+	if grenades.is_empty() and message == GRENADE_MESSAGE:
+		message = ""
 
 
 func _update_particles(delta: float) -> void:
