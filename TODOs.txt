@@ -36,7 +36,7 @@ repeat visits, normal win transitions on both routes and reset on replay.
 Verified live on 2026-12-01, release e281303. Entered the lower-right shelter, collected and equipped the Arc Driver, returned and fired outside (4/4 to 3/4). The weapon case stayed empty on re-entry.
 https://nirshlom.github.io/attack-game-web/?release=e281303
 
-AG-002 | Tested locally; ready for Nir's merge | Clear “Grenade out” after the throw
+AG-002 | Verified | Clear “Grenade out” after the throw
 Decision: Approved by Nir on 2026-12-04.
 Opened: 2026-12-04 | Origin: Public browser playtest of The Nest
 Player question: Does the HUD tell the player when a grenade is still in flight?
@@ -61,4 +61,41 @@ Godot checks passed on the source and matching Web pack for single and
 overlapping throws in all four missions, reloads in either order, empty supply,
 a mine warning, a fresh attempt and the existing shelter regression. A separate
 scripted run of the pack reached CAMPAIGN COMPLETE with seeded firing lanes.
-Web pack: campaign-d0365976c23bc4d8.pck. Published verification follows deployment.
+Verified live on 2026-12-04. The published browser loaded the pack from commit
+4f81b78 (campaign-d0365976c23bc4d8.pck). In The Nest, “Grenade out” appeared
+in flight and cleared without further input after both a single throw and a
+pair of quick throws. The pair spent two grenades. Reloading during a throw
+showed “Reloading” and the pistol returned to 8/8.
+Follow-up playtest: With keyboard and mouse, Jack cleared The Nest at normal
+speed without opening Inventory or pausing. Replay returned him to the start
+with 100 HP, 8/8 pistol rounds, three grenades and both guards present.
+https://nirshlom.github.io/attack-game-web/?release=4f81b78
+
+AG-003 | Tested locally; ready for Nir's merge | Label the usable Outpost shelter “SUPPLIES”
+Decision: Approved by Nir on 2026-12-06.
+Opened: 2026-12-06 | Origin: Public desktop browser playtest of The Outpost
+Player question: Can a returning player tell which shelter offers supplies
+before crossing the yard?
+Evidence: Selected The Outpost by mouse in an unlocked campaign. Started
+with 100 HP, 8/8 pistol rounds and three grenades. Both right-side buildings
+said “SHELTER”. On the southern route the lower door had a short green stripe.
+Approaching showed “[E] Enter supply room”, and E opened the room. After
+exiting, Jack went up the east edge and approached the upper door. At the
+threshold there was no prompt, and pressing E left Jack outside. Normal speed,
+keyboard and mouse, zero Inventory or mission-menu pauses.
+Release: 4f81b78, loaded pack campaign-d0365976c23bc4d8.pck.
+Player benefit: Identify the medkit detour from across the yard while hurt.
+Proposed scope: Change the lower shelter's exterior sign to “SUPPLIES”.
+Effort: Small. Risk: A longer sign may be hard to read at a smaller window size.
+Acceptance: At the starting position in a desktop window and a smaller window,
+the lower sign reads “SUPPLIES” and the upper sign reads “SHELTER”. Approach
+both doors. The lower door still prompts and opens with E. The upper door
+stays closed. Walk back out of the supply room into the same encounter.
+Local verification (2026-12-06): Built with Godot 4.7.2. The browser loaded
+campaign-d00ce04007ccff2d.pck. After unlocking The Outpost from The Nest,
+both signs were visible at spawn at 1280×720 and 900×600. Followed the south
+edge, used E to enter and leave SUPPLIES, then approached SHELTER from the
+east. E at its door left Jack outside. Four hostiles remained and there were
+no Inventory or mission-menu pauses during the Outpost test. The shelter
+regression passed on source and exported pack, including the upper door.
+Next: Merge the tested changes and verify the new pack and both signs on Pages.

@@ -650,7 +650,8 @@ func _draw_background() -> void:
 		if is_ruin:
 			draw_rect(Rect2(rectangle.position + Vector2(28, rectangle.size.y - 30), Vector2(44, 30)), Color("25362b"), true)
 			draw_rect(Rect2(rectangle.position + Vector2(105, 31), Vector2(28, 38)), Color("25362b"), true)
-	for shelter in shelters:
+	for i in shelters.size():
+		var shelter: Rect2 = shelters[i]
 		draw_rect(shelter, Color("514f43"), true)
 		draw_rect(shelter, Color("b09868"), false, 2.0)
 		draw_colored_polygon(PackedVector2Array([
@@ -662,7 +663,8 @@ func _draw_background() -> void:
 		draw_rect(Rect2(shelter.position + Vector2(shelter.size.x * 0.42, shelter.size.y - 42), Vector2(28, 42)), Color("26332a"), true)
 		draw_rect(Rect2(shelter.position + Vector2(18, 25), Vector2(24, 18)), Color("26332a"), true)
 		draw_rect(Rect2(shelter.position + Vector2(shelter.size.x - 42, 25), Vector2(24, 18)), Color("26332a"), true)
-		draw_string(ThemeDB.fallback_font, shelter.position + Vector2(12, -30), "SHELTER", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("d7b06b"))
+		var sign := "SUPPLIES" if i == section.get("supply_shelter", -1) else "SHELTER"
+		draw_string(ThemeDB.fallback_font, shelter.position + Vector2(12, -30), sign, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("d7b06b"))
 	draw_string(ThemeDB.fallback_font, Vector2(920, 82), str(mission.title).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("d7b06b"))
 	if sections.size() > 1:
 		_draw_relay_pad()

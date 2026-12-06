@@ -45,6 +45,10 @@ func _run() -> void:
 	game._start_mission(1)
 	press(KEY_E)
 	check(not game.inside_shelter, "E away from door does nothing")
+	var upper_shelter: Rect2 = game.shelters[0]
+	game.player_pos = Vector2(upper_shelter.get_center().x, upper_shelter.end.y + game.PLAYER_RADIUS + 2)
+	press(KEY_E)
+	check(not game.inside_shelter, "upper shelter stays closed at its door")
 	game._show_inventory()
 	press(KEY_4)
 	check(game.state == "inventory" and game.equipped == 0, "locked weapon inaccessible")
