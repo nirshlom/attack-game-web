@@ -4,6 +4,16 @@ Use the ID when replying in ChatGPT. Each item keeps its ID and decision history
 Open a new batch only after every item in the previous batch is declined or
 verified on the published build. See playtest-plan.md for the operating plan.
 
+AG-006 | Awaiting visual review | Proposal 01, the Outpost palette
+Nir approved building the candidate on 2026-12-07. Jack has a blue shoulder
+patch, mines have striped amber rims, and the supply door has a white handle.
+Local Chrome review at 1280×720 and 900×600 showed the markings at spawn.
+With keyboard and mouse and no planning pauses, E opened the marked supply
+door and returned Jack to the yard. Shelter tests passed on source and pack,
+including the closed upper door and resetting supplies on retry.
+Review pack: campaign-d00e18a865022abd.pck. Child feedback is still open.
+Next: Nir reviews proposal 01 before release and a decision on proposal 02.
+
 AG-001 | Verified | Enter the lower-right shelter in The Outpost
 Opened: 2026-12-01 | Origin: Nir's building-interiors request
 Evidence: In the public browser build, Jack walked along the south edge of The
