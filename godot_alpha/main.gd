@@ -726,26 +726,43 @@ func _draw_actor(at: Vector2, color: Color, alive: bool, is_player: bool, hp: fl
 	var facing := aim_angle if is_player else at.angle_to_point(player_pos)
 	draw_set_transform(at, facing, Vector2(scale, scale))
 	var skin := Color("c7a66d") if is_player else Color("dca18a")
-	var helmet := Color("2b4d50") if is_player else color.darkened(0.22)
-	# Shadow, legs, and boots establish a readable human silhouette.
-	_draw_ellipse(Vector2(2, 10), 19.0, 7.0, Color(0, 0, 0, 0.28))
-	draw_line(Vector2(-6, 7), Vector2(-9, 17), Color("202823"), 5.0, true)
-	draw_line(Vector2(5, 7), Vector2(8, 17), Color("202823"), 5.0, true)
-	draw_line(Vector2(-10, 17), Vector2(-5, 17), Color("161b18"), 3.0, true)
-	draw_line(Vector2(7, 17), Vector2(12, 17), Color("161b18"), 3.0, true)
-	# Torso, vest, arms, head, and helmet.
-	_draw_ellipse(Vector2(0, 1), 11.0, 14.0, color)
-	draw_rect(Rect2(-8, -1, 16, 11), helmet.darkened(0.08), true)
-	draw_line(Vector2(-9, -2), Vector2(-15, 7), color.lightened(0.08), 5.0, true)
-	draw_line(Vector2(8, -2), Vector2(15, 4), color.lightened(0.08), 5.0, true)
-	if is_player and mission.get("outpost_palette", false):
-		draw_line(Vector2(-9, -3), Vector2(-14, 4), Color("172e46"), 9, true)
-		draw_line(Vector2(-9, -3), Vector2(-14, 4), Color("46bcff"), 6, true)
-	draw_circle(Vector2(0, -12), 7.0, skin)
-	draw_arc(Vector2(0, -13), 8.0, PI, TAU, 12, helmet, 4.0, true)
+	var seam := Color("202827")
+	_draw_ellipse(Vector2(-1, 3), 14, 12, Color(0, 0, 0, 0.28))
+	# A staggered stance leaves a toe and a heel visible from above.
+	draw_line(Vector2(-11, -6), Vector2(-5, -6), seam, 6, true)
+	draw_line(Vector2(3, 6), Vector2(10, 6), seam, 6, true)
+	draw_line(Vector2(7, 6), Vector2(10, 6), Color("697068"), 3, true)
+	draw_line(Vector2(1, -8), Vector2(9, -7), color.darkened(0.12), 6, true)
+	draw_line(Vector2(9, -7), Vector2(14, -3), skin, 4, true)
+	draw_line(Vector2(1, 8), Vector2(10, 9), color.darkened(0.12), 6, true)
+	draw_line(Vector2(10, 9), Vector2(15, 3), skin, 4, true)
+	if is_player:
+		# The jacket flares at the shoulders and narrows to a short hem.
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(-9, -6), Vector2(-2, -11), Vector2(5, -9),
+			Vector2(6, 8), Vector2(-2, 11), Vector2(-9, 6)
+		]), color)
+		draw_line(Vector2(-7, -6), Vector2(-7, 6), color.darkened(0.35), 3)
+		_draw_ellipse(Vector2(-9, 0), 6, 7, seam)
+		_draw_ellipse(Vector2(-10, 0), 4.5, 6, Color("b2b29b"))
+		draw_line(Vector2(-11, -4), Vector2(-11, 4), Color("707564"), 2)
+		if mission.get("outpost_palette", false):
+			draw_line(Vector2(-3, -9), Vector2(2, -9), Color("46bcff"), 5, true)
+	else:
+		draw_rect(Rect2(-8, -9, 14, 18), color.darkened(0.3))
+		for side in [-1, 1]:
+			var y: int = 10 * side
+			draw_rect(Rect2(-6, y - 4, 12, 8), seam)
+			draw_rect(Rect2(-5, y - 3, 10, 6), color.lightened(0.2))
+			draw_line(Vector2(-4, y + side * 2), Vector2(4, y + side * 2), color.lightened(0.46), 2)
+	# Face and helmet brim point along the same local +X axis as the gear.
+	_draw_ellipse(Vector2(5, 0), 6, 5, skin)
+	draw_circle(Vector2(2, 0), 6.5, seam, true, -1, true)
+	draw_circle(Vector2(2, 0), 5.5, Color("43686b") if is_player else color.darkened(0.18), true, -1, true)
+	draw_line(Vector2(6, -4), Vector2(6, 4), seam, 2, true)
 	# Weapon silhouette aligned with the facing direction.
-	draw_line(Vector2(5, -1), Vector2(23, -1), Color("242c27"), 4.0, true)
-	draw_line(Vector2(17, -1), Vector2(20, 5), Color("242c27"), 3.0, true)
+	draw_line(Vector2(13, -1), Vector2(23, -1), Color("242c27"), 4.0, true)
+	draw_line(Vector2(16, -1), Vector2(14, 4), Color("242c27"), 3.0, true)
 	if is_player and equipped != 0:
 		draw_rect(Rect2(12, -4, 14, 6), WEAPONS[equipped].color)
 		if equipped == 2:

@@ -4,7 +4,19 @@ Use the ID when replying in ChatGPT. Each item keeps its ID and decision history
 Open a new batch only after every item in the previous batch is declined or
 verified on the published build. See playtest-plan.md for the operating plan.
 
-AG-006 | Awaiting visual review | Proposal 01, the Outpost palette
+AG-007 | Awaiting visual review | Proposal 02, character shapes
+Nir approved building this candidate on 2026-12-07. Across the four missions,
+Jack wears a short jacket and a rounded backpack. Guards wear squared pads.
+Compared the old and new figures at playing size facing east, north, west and
+southeast and reviewed the new figures in grayscale. No child playtest yet.
+Chrome loaded campaign-4b27f75fc91b1d6d.pck at 1280×720 and 900×600.
+Using keyboard and mouse, Jack cleared The Nest, reopened The Outpost from the
+saved unlock, stopped at a crate, walked around it, and entered and left the
+supply room. No planning pauses during these checks. The source and pack
+passed the shelter regression. A scripted pack run with seeded firing lanes
+reached Campaign Complete. Next: Nir reviews this candidate for direct merge.
+
+AG-006 | Approved | Proposal 01, the Outpost palette
 Nir approved building the candidate on 2026-12-07. Jack has a blue shoulder
 patch, mines have striped amber rims, and the supply door has a white handle.
 Local Chrome review at 1280×720 and 900×600 showed the markings at spawn.
@@ -12,7 +24,8 @@ With keyboard and mouse and no planning pauses, E opened the marked supply
 door and returned Jack to the yard. Shelter tests passed on source and pack,
 including the closed upper door and resetting supplies on retry.
 Review pack: campaign-d00e18a865022abd.pck. Child feedback is still open.
-Next: Nir reviews proposal 01 before release and a decision on proposal 02.
+Nir approved the palette on 2026-12-07 and requested proposal 02. This branch
+includes the approved palette. Verification on the public site is pending.
 
 AG-001 | Verified | Enter the lower-right shelter in The Outpost
 Opened: 2026-12-01 | Origin: Nir's building-interiors request
