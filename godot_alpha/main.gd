@@ -582,7 +582,6 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 	if section.has("supply_shelter"):
 		var door := _supply_door()
-		draw_rect(Rect2(door - Vector2(16, 59), Vector2(32, 4)), Color("a3ebbd"))
 		if state == "playing" and _near_supply_door():
 			_draw_sign(door + Vector2(0, 42), "[E]  Enter supply room")
 	_draw_hud()
@@ -625,11 +624,12 @@ func _draw_supply_room() -> void:
 
 
 func _draw_background() -> void:
+	var outpost: bool = mission.get("outpost_palette", false)
 	draw_rect(Rect2(0, 0, WIDTH, HEIGHT), mission.get("ground", Color("24372d")))
 	for i in range(90):
 		var x := fmod(float(i * 173), WIDTH)
 		var y := 54.0 + fmod(float(i * 97), HEIGHT - 54.0)
-		draw_rect(Rect2(x, y, 2, 2), Color("2b4335"))
+		draw_rect(Rect2(x, y, 2, 2), Color("747950") if outpost else Color("2b4335"))
 	for x in range(30, int(WIDTH) - 30, 48):
 		draw_line(Vector2(x, 58), Vector2(x, HEIGHT - 15), Color(0.57, 0.64, 0.48, 0.16), 1.0)
 	for y in range(76, int(HEIGHT), 48):
@@ -643,7 +643,8 @@ func _draw_background() -> void:
 		draw_rect(Rect2(tree.x - 3, tree.y + 17, 6, 14), Color("5e6849"))
 	for rectangle in cover:
 		var is_ruin: bool = rectangle.size.x > 150.0
-		draw_rect(rectangle, Color("665e4c") if is_ruin else Color("806e4c"), true)
+		var masonry := Color("817b70") if outpost else Color("665e4c")
+		draw_rect(rectangle, masonry if is_ruin else Color("806e4c"), true)
 		draw_rect(rectangle, Color("a08a61"), false, 1.0)
 		for x in range(int(rectangle.position.x + 9), int(rectangle.end.x - 5), 26):
 			draw_rect(Rect2(x, rectangle.position.y + 7, 12, 7), Color(0.09, 0.11, 0.09, 0.25))
@@ -652,19 +653,24 @@ func _draw_background() -> void:
 			draw_rect(Rect2(rectangle.position + Vector2(105, 31), Vector2(28, 38)), Color("25362b"), true)
 	for i in shelters.size():
 		var shelter: Rect2 = shelters[i]
-		draw_rect(shelter, Color("514f43"), true)
-		draw_rect(shelter, Color("b09868"), false, 2.0)
+		draw_rect(shelter, Color("767168") if outpost else Color("514f43"), true)
+		draw_rect(shelter, Color("aaa396") if outpost else Color("b09868"), false, 2.0)
 		draw_colored_polygon(PackedVector2Array([
 		Vector2(shelter.position.x - 8, shelter.position.y),
 		Vector2(shelter.end.x + 8, shelter.position.y),
 		Vector2(shelter.end.x - 10, shelter.position.y - 22),
 		Vector2(shelter.position.x + 14, shelter.position.y - 22)
-		]), Color("786344"))
-		draw_rect(Rect2(shelter.position + Vector2(shelter.size.x * 0.42, shelter.size.y - 42), Vector2(28, 42)), Color("26332a"), true)
+		]), Color("948d81") if outpost else Color("786344"))
+		var doorway := Rect2(shelter.position + Vector2(shelter.size.x * 0.42, shelter.size.y - 42), Vector2(28, 42))
+		draw_rect(doorway, Color("303331") if outpost else Color("26332a"))
 		draw_rect(Rect2(shelter.position + Vector2(18, 25), Vector2(24, 18)), Color("26332a"), true)
 		draw_rect(Rect2(shelter.position + Vector2(shelter.size.x - 42, 25), Vector2(24, 18)), Color("26332a"), true)
 		var sign := "SUPPLIES" if i == section.get("supply_shelter", -1) else "SHELTER"
-		draw_string(ThemeDB.fallback_font, shelter.position + Vector2(12, -30), sign, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("d7b06b"))
+		if i == section.get("supply_shelter", -1):
+			var handle := doorway.get_center() + Vector2(4, 1)
+			draw_circle(handle, 4.5, Color.WHITE)
+			draw_line(handle, handle + Vector2(-13, 0), Color.WHITE, 4.5)
+		draw_string(ThemeDB.fallback_font, shelter.position + Vector2(12, -30), sign, HORIZONTAL_ALIGNMENT_LEFT, -1, 13 if outpost else 10, Color("f0eee5") if outpost else Color("d7b06b"))
 	draw_string(ThemeDB.fallback_font, Vector2(920, 82), str(mission.title).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("d7b06b"))
 	if sections.size() > 1:
 		_draw_relay_pad()
@@ -693,6 +699,14 @@ func _draw_relay_pad() -> void:
 func _draw_mine(mine: Dictionary) -> void:
 	var position: Vector2 = mine["pos"]
 	if mine["active"]:
+		if mission.get("outpost_palette", false):
+			draw_circle(position, 16, Color("302a21"), true, -1, true)
+			for stripe in 6:
+				var angle := stripe * TAU / 6.0
+				draw_arc(position, 13, angle, angle + TAU / 10.0, 8, Color("ffbf39"), 5, true)
+			draw_circle(position, 8, Color("ffbf39"))
+			draw_string(ThemeDB.fallback_font, position + Vector2(-7, 5), "!", HORIZONTAL_ALIGNMENT_CENTER, 14, 14, Color("302a21"))
+			return
 		draw_circle(position, 11.0, Color("3d3326"))
 		draw_circle(position, 7.0, Color("b56e35"))
 		draw_arc(position, 14.0, 0.0, TAU, 16, Color("efb04f"), 2.0)
@@ -724,6 +738,9 @@ func _draw_actor(at: Vector2, color: Color, alive: bool, is_player: bool, hp: fl
 	draw_rect(Rect2(-8, -1, 16, 11), helmet.darkened(0.08), true)
 	draw_line(Vector2(-9, -2), Vector2(-15, 7), color.lightened(0.08), 5.0, true)
 	draw_line(Vector2(8, -2), Vector2(15, 4), color.lightened(0.08), 5.0, true)
+	if is_player and mission.get("outpost_palette", false):
+		draw_line(Vector2(-9, -3), Vector2(-14, 4), Color("172e46"), 9, true)
+		draw_line(Vector2(-9, -3), Vector2(-14, 4), Color("46bcff"), 6, true)
 	draw_circle(Vector2(0, -12), 7.0, skin)
 	draw_arc(Vector2(0, -13), 8.0, PI, TAU, 12, helmet, 4.0, true)
 	# Weapon silhouette aligned with the facing direction.

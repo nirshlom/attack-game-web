@@ -13,6 +13,7 @@ const MISSIONS := [
 	},
 	{
 		"supply_shelter": 1,
+		"ground": Color("626744"), "outpost_palette": true,
 		"title": "The Outpost", "objective": "Clear the four-person outpost", "difficulty": "medium",
 		"start": Vector2(140, 660), "speed": 15.0, "spread": 0.11,
 		"guards": [Vector2(930, 170), Vector2(1070, 350), Vector2(950, 560), Vector2(720, 300)],
