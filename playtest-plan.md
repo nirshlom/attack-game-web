@@ -1,5 +1,7 @@
 # Attack Game playtest and release plan
 
+Write all suggestions, recommendations, and new or edited Markdown text in plain English. For game ideas, explain what happens today and what the player could do after the change. Use an example when it helps. Explain any technical term the reader needs.
+
 The goal is a game a new player can learn, read under pressure, and want to replay. Use small releases so we can check whether a change actually improves that experience. The public desktop browser build is the baseline. The inventory handoff records a four-mission completion using repeated pauses. Record pause use whenever comparing difficulty across builds.
 
 ## Twice-daily review cycle

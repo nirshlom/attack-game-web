@@ -4,6 +4,16 @@ Use the ID when replying in ChatGPT. Each item keeps its ID and decision history
 Open a new batch only after every item in the previous batch is declined or
 verified on the published build. See playtest-plan.md for the operating plan.
 
+AG-006 | Awaiting visual review | Proposal 01, the Outpost palette
+Nir approved building the candidate on 2026-12-07. Jack has a blue shoulder
+patch, mines have striped amber rims, and the supply door has a white handle.
+Local Chrome review at 1280×720 and 900×600 showed the markings at spawn.
+With keyboard and mouse and no planning pauses, E opened the marked supply
+door and returned Jack to the yard. Shelter tests passed on source and pack,
+including the closed upper door and resetting supplies on retry.
+Review pack: campaign-d00e18a865022abd.pck. Child feedback is still open.
+Next: Nir reviews proposal 01 before release and a decision on proposal 02.
+
 AG-001 | Verified | Enter the lower-right shelter in The Outpost
 Opened: 2026-12-01 | Origin: Nir's building-interiors request
 Evidence: In the public browser build, Jack walked along the south edge of The
@@ -71,7 +81,7 @@ speed without opening Inventory or pausing. Replay returned him to the start
 with 100 HP, 8/8 pistol rounds, three grenades and both guards present.
 https://nirshlom.github.io/attack-game-web/?release=4f81b78
 
-AG-003 | Tested locally; ready for Nir's merge | Label the usable Outpost shelter “SUPPLIES”
+AG-003 | Verified | Label the usable Outpost shelter “SUPPLIES”
 Decision: Approved by Nir on 2026-12-06.
 Opened: 2026-12-06 | Origin: Public desktop browser playtest of The Outpost
 Player question: Can a returning player tell which shelter offers supplies
@@ -98,4 +108,49 @@ edge, used E to enter and leave SUPPLIES, then approached SHELTER from the
 east. E at its door left Jack outside. Four hostiles remained and there were
 no Inventory or mission-menu pauses during the Outpost test. The shelter
 regression passed on source and exported pack, including the upper door.
-Next: Merge the tested changes and verify the new pack and both signs on Pages.
+Verified live on 2026-12-06 after Nir's merge, source/export commit 5569ff0.
+Pages loaded campaign-d00ce04007ccff2d.pck. Both exterior signs appeared at
+1280×720 and 900×600. E opened the lower supply room and returned Jack to the
+yard with four guards active. At the upper door E left Jack outside.
+https://nirshlom.github.io/attack-game-web/?release=5569ff0
+
+AG-004 | Declined | Capture the Cable Depot relay under pressure
+Decision: 2026-12-06, declined without a reason.
+Opened: 2026-12-06 | Public release 5569ff0, Relay Yard, keyboard and mouse.
+Question: Can reaching the relay early change how the first courtyard ends?
+Evidence: From 100 HP, pistol 8/8 and three grenades, ran straight east with
+no shots or pauses. Reached the center of the relay at 93 HP with four guards
+alive. E left it locked. Restarted from Mission Select. On the combat route
+the gate was still locked with two guards left, then opened at zero. Crossing
+it advanced to Switchyard. No Inventory or planning pauses on either route.
+Proposal: In Cable Depot only, let Jack power up the relay by staying on the
+marked pad for four continuous seconds. Show the charge on the pad; Jack can
+move within it and fire. Leaving the pad resets the charge. A full charge
+opens the route to Switchyard. Clearing every guard still opens it immediately.
+Player decision: Stay exposed to buy a quick exit, thin the group first, or
+clear the courtyard from cover. The timer is an initial tuning value.
+Effort: Medium. Risk: An easy sprint could make fighting pointless.
+Acceptance: Reach the pad with guards alive, leave partway and see it reset.
+Return and defend it to advance once with a guard alive. Clear all four on a
+fresh run and cross without waiting. Compare health and time on both routes.
+
+AG-005 | Declined | Choose healing or a one-use Switchyard checkpoint
+Decision: Declined by Nir on 2026-12-07. The game is for ages 8–10. Focus
+on improvements a ten-year-old would enjoy before fine-tuning healing choices.
+Opened: 2026-12-06 | Same live combat-first run as AG-004.
+Question: What choice does a wounded player have on reaching the second yard?
+Evidence: Entered Switchyard with 30 HP, one pistol round and two grenades.
+Four fresh guards and two mines were present. Took the lower route, fell to
+9 HP and then lost the mission. Retry returned to Cable Depot at 100 HP with
+all four first-yard guards back. No Inventory or planning pauses.
+Proposal: Put a one-use field station at the Switchyard entrance. Choose
++40 HP (capped at 100) or bank one retry of this courtyard. Players can skip
+it. Spending the retry restarts Switchyard with its initial guards and mines,
+50 HP and the equipment and ammo recorded at entry. The station stays spent.
+The retry expires on reaching Mast Yard. Either proposal can ship on its own.
+Player decision: Take health to survive this run or stay wounded and insure
+one more attempt. Effort: Medium. Risk: One reward may dominate the other.
+Acceptance: From a 30 HP entry, healing gives 70 HP and an ordinary mission
+retry after defeat. Banking leaves 30 HP now; after defeat it offers one
+Switchyard retry, then normal mission retry. Verify skipping, a fresh mission,
+and reaching Mast Yard never grant a duplicate use. Try both from high HP too.
